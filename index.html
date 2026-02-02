@@ -1,0 +1,1417 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Studio Tecnico Morganti | Infortunistica Stradale Roma - Auto Cortesia Gratuita</title>
+    <meta name="description" content="Studio Tecnico Morganti a Roma Appio Latino: infortunistica stradale, auto cortesia gratuita, carrozzeria senza anticipi. Consulenza gratuita con Valerio Morganti. Risarcimento danni incidenti.">
+    <meta name="keywords" content="infortunistica stradale roma, consulente incidenti stradali, auto cortesia gratuita roma, risarcimento danni incidente, studio tecnico morganti, valerio morganti">
+
+    <!-- Schema.org Markup -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "LegalService",
+        "name": "Studio Tecnico Morganti",
+        "image": "https://www.studiomorganti.it/logo.jpg",
+        "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "Via Segesta 49",
+            "addressLocality": "Roma",
+            "postalCode": "00179",
+            "addressCountry": "IT"
+        },
+        "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": "41.8668",
+            "longitude": "12.5186"
+        },
+        "telephone": "+390694376959",
+        "email": "info@studiotecnicomorganti.it",
+        "url": "https://www.studiomorganti.it",
+        "founder": {
+            "@type": "Person",
+            "name": "Valerio Morganti"
+        },
+        "areaServed": {
+            "@type": "City",
+            "name": "Roma"
+        },
+        "serviceType": ["Infortunistica Stradale", "Consulenza Liquidativa", "Assistenza Assicurativa"],
+        "priceRange": "€€",
+        "openingHours": ["Mo-Fr 09:00-18:00", "Sa 09:00-12:00"]
+    }
+    </script>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1e40af;
+            --accent: #f59e0b;
+            --dark: #0f172a;
+            --light: #f8fafc;
+            --glass: rgba(255, 255, 255, 0.1);
+            --glass-border: rgba(255, 255, 255, 0.2);
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: var(--dark);
+            color: var(--light);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Background 3D Canvas */
+        #bg-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.4;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1rem 5%;
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--glass-border);
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--light);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .cta-nav {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .cta-nav:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(37, 99, 235, 0.4);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 8rem 5% 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            max-width: 600px;
+            z-index: 10;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .hero-badge::before {
+            content: '⚡';
+        }
+
+        h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            font-weight: 800;
+        }
+
+        .hero h1 span {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 2rem;
+        }
+
+        .hero-features {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .hero-feature {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .hero-feature::before {
+            content: '✓';
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 28px;
+            height: 28px;
+            background: var(--accent);
+            border-radius: 50%;
+            color: var(--dark);
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        .cta-group {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .cta-primary {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            color: white;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            box-shadow: 0 10px 30px rgba(37, 99, 235, 0.3);
+        }
+
+        .cta-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 20px 40px rgba(37, 99, 235, 0.4);
+        }
+
+        .cta-secondary {
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            backdrop-filter: blur(10px);
+        }
+
+        .cta-secondary:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-3px);
+        }
+
+        /* 3D Car Container */
+        .car-3d-container {
+            position: absolute;
+            right: 5%;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 600px;
+            height: 400px;
+            z-index: 5;
+        }
+
+        #car-canvas {
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Floating Cards */
+        .floating-card {
+            position: absolute;
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            padding: 1.5rem;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .floating-card.card-1 {
+            top: 20%;
+            right: 10%;
+            animation-delay: 0s;
+        }
+
+        .floating-card.card-2 {
+            bottom: 20%;
+            right: 20%;
+            animation-delay: 2s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .floating-card h3 {
+            font-size: 2rem;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+        }
+
+        .floating-card p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        /* Stats Section */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            padding: 4rem 5%;
+            background: linear-gradient(to bottom, transparent, rgba(37, 99, 235, 0.1));
+        }
+
+        .stat-card {
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            padding: 2rem;
+            border-radius: 24px;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        /* Services Section */
+        .services {
+            padding: 6rem 5%;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 4rem;
+        }
+
+        .section-header h2 {
+            font-size: clamp(2rem, 4vw, 3rem);
+            margin-bottom: 1rem;
+        }
+
+        .section-header p {
+            font-size: 1.2rem;
+            opacity: 0.8;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .service-card {
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            padding: 2.5rem;
+            border-radius: 24px;
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            transform: scaleX(0);
+            transition: transform 0.4s;
+        }
+
+        .service-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            display: inline-block;
+            filter: drop-shadow(0 10px 20px rgba(37, 99, 235, 0.3));
+        }
+
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .service-card p {
+            opacity: 0.8;
+            line-height: 1.6;
+        }
+
+        .service-features {
+            list-style: none;
+            margin-top: 1.5rem;
+        }
+
+        .service-features li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+            font-size: 0.95rem;
+        }
+
+        .service-features li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-weight: bold;
+        }
+
+        /* Process Section */
+        .process {
+            padding: 6rem 5%;
+            background: linear-gradient(to bottom, rgba(37, 99, 235, 0.1), transparent);
+        }
+
+        .process-steps {
+            display: flex;
+            justify-content: space-between;
+            max-width: 1000px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .process-steps::before {
+            content: '';
+            position: absolute;
+            top: 50px;
+            left: 10%;
+            right: 10%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            border-radius: 2px;
+        }
+
+        .step {
+            flex: 1;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .step-number {
+            width: 100px;
+            height: 100px;
+            background: var(--glass);
+            border: 2px solid var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: 800;
+            margin: 0 auto 1.5rem;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 10px 30px rgba(37, 99, 235, 0.3);
+        }
+
+        .step h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .step p {
+            opacity: 0.8;
+            font-size: 0.95rem;
+            padding: 0 1rem;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            padding: 6rem 5%;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .testimonial-card {
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            padding: 2rem;
+            border-radius: 24px;
+            position: relative;
+        }
+
+        .testimonial-card::before {
+            content: '"';
+            font-size: 4rem;
+            color: var(--accent);
+            opacity: 0.3;
+            position: absolute;
+            top: 10px;
+            left: 20px;
+            font-family: Georgia, serif;
+        }
+
+        .stars {
+            color: var(--accent);
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+            position: relative;
+            z-index: 1;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .author-info h4 {
+            margin: 0;
+            font-size: 1.1rem;
+        }
+
+        .author-info span {
+            opacity: 0.7;
+            font-size: 0.9rem;
+        }
+
+        /* FAQ Section - AEO Optimized */
+        .faq {
+            padding: 6rem 5%;
+            background: linear-gradient(to bottom, transparent, rgba(245, 158, 11, 0.1));
+        }
+
+        .faq-list {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            margin-bottom: 1rem;
+            border-radius: 16px;
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+
+        .faq-item:hover {
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+
+        .faq-question {
+            padding: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .faq-answer {
+            padding: 0 1.5rem 1.5rem;
+            opacity: 0.9;
+            line-height: 1.8;
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 6rem 5%;
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            align-items: center;
+        }
+
+        .contact-info h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-details {
+            margin-top: 2rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .contact-form {
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            padding: 3rem;
+            border-radius: 24px;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            color: white;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            border: none;
+            border-radius: 12px;
+            color: white;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(37, 99, 235, 0.4);
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(0, 0, 0, 0.3);
+            border-top: 1px solid var(--glass-border);
+            padding: 3rem 5%;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .footer-info {
+            opacity: 0.8;
+            margin-bottom: 2rem;
+        }
+
+        .footer-bottom {
+            padding-top: 2rem;
+            border-top: 1px solid var(--glass-border);
+            opacity: 0.6;
+            font-size: 0.9rem;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 968px) {
+            .car-3d-container {
+                display: none;
+            }
+
+            .hero {
+                text-align: center;
+                padding-top: 6rem;
+            }
+
+            .hero-content {
+                max-width: 100%;
+            }
+
+            .cta-group {
+                justify-content: center;
+            }
+
+            .process-steps {
+                flex-direction: column;
+                gap: 3rem;
+            }
+
+            .process-steps::before {
+                display: none;
+            }
+
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-links {
+                display: none;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-on-scroll {
+            animation: fadeInUp 0.8s ease forwards;
+        }
+    </style>
+<base target="_blank">
+</head>
+<body>
+    <!-- Background 3D Canvas -->
+    <canvas id="bg-canvas"></canvas>
+
+    <!-- Navigation -->
+    <nav>
+        <a href="#" class="logo">MORGANTI</a>
+        <ul class="nav-links">
+            <li><a href="#servizi">Servizi</a></li>
+            <li><a href="#processo">Come Funziona</a></li>
+            <li><a href="#testimonianze">Testimonianze</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="#contatti">Contatti</a></li>
+        </ul>
+        <a href="tel:0694376959" class="cta-nav">Chiama Ora</a>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">Studio di Infortunistica Stradale a Roma dal 2010</div>
+            <h1>
+                Incidente Stradale?<br>
+                <span>Ottieni il Massimo<br>Risarcimento</span>
+            </h1>
+            <p class="hero-subtitle">
+                Auto di cortesia <strong>gratuita</strong>, carrozzeria convenzionata <strong>senza anticipi</strong>. 
+                Valerio Morganti e il suo team ti guidano passo dopo passo verso il giusto risarcimento.
+            </p>
+            <div class="hero-features">
+                <div class="hero-feature">Consulenza Gratuita e Valutazione Immediata</div>
+                <div class="hero-feature">Nessun Costo se Non Ottieni il Risarcimento</div>
+                <div class="hero-feature">Caselle Vinte dal 50% all'80% di Colpa</div>
+            </div>
+            <div class="cta-group">
+                <a href="tel:0694376959" class="cta-primary">
+                    📞 Chiama Subito: 06 9437 6959
+                </a>
+                <a href="#contatti" class="cta-secondary">
+                    Richiedi Valutazione Gratuita
+                </a>
+            </div>
+        </div>
+
+        <!-- 3D Car Visualization -->
+        <div class="car-3d-container">
+            <canvas id="car-canvas"></canvas>
+            <div class="floating-card card-1">
+                <h3>60+</h3>
+                <p>Recensioni 5 Stelle</p>
+            </div>
+            <div class="floating-card card-2">
+                <h3>15+</h3>
+                <p>Anni di Esperienza</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats">
+        <div class="stat-card">
+            <span class="stat-number">500+</span>
+            <span class="stat-label">Pratiche Risolte con Successo</span>
+        </div>
+        <div class="stat-card">
+            <span class="stat-number">98%</span>
+            <span class="stat-label">Tasso di Soddisfazione Clienti</span>
+        </div>
+        <div class="stat-card">
+            <span class="stat-number">0€</span>
+            <span class="stat-label">Anticipi per Carrozzeria</span>
+        </div>
+        <div class="stat-card">
+            <span class="stat-number">24h</span>
+            <span class="stat-label">Auto di Cortesia Disponibile</span>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="servizi" class="services">
+        <div class="section-header">
+            <h2>Servizi di <span>Infortunistica Stradale</span></h2>
+            <p>Tutto ciò di cui hai bisogno dopo un incidente, in un unico studio. Dalla consulenza iniziale al risarcimento finale.</p>
+        </div>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon">🚗</div>
+                <h3>Auto di Cortesia Gratuita</h3>
+                <p>Non rimanere a piedi dopo un incidente. Mettiamo a tua disposizione un'auto sostitutiva senza costi, anche senza carta di credito.</p>
+                <ul class="service-features">
+                    <li>Consegna in 24 ore</li>
+                    <li>Nessun deposito cauzionale</li>
+                    <li>Copertura assicurativa inclusa</li>
+                </ul>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🔧</div>
+                <h3>Carrozzeria Convenzionata</h3>
+                <p>Riparazione dell'auto senza anticipi presso le migliori carrozzerie convenzionate di Roma e provincia.</p>
+                <ul class="service-features">
+                    <li>Zero anticipi</li>
+                    <li>Garanzia a vita sulle riparazioni</li>
+                    <li>Auto di cortesia durante i lavori</li>
+                </ul>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">⚖️</div>
+                <h3>Consulenza Liquidativa</h3>
+                <p>Valutazione professionale di tutti i danni: materiali, fisici e morali. Massimizziamo il tuo risarcimento.</p>
+                <ul class="service-features">
+                    <li>Perizia medico-legale specialistica</li>
+                    <li>Ricostruzione cinematica incidente</li>
+                    <li>Gestione contenziosi complessi</li>
+                </ul>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">📋</div>
+                <h3>Gestione Pratiche Assicurative</h3>
+                <p>Ci occupiamo di tutta la documentazione e delle trattative con le assicurazioni. Tu pensi solo a guarire.</p>
+                <ul class="service-features">
+                    <li>Compilazione CID e denunce</li>
+                    <li>Trattativa diretta con assicurazioni</li>
+                    <li>Recupero crediti</li>
+                </ul>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🏥</div>
+                <h3>Assistenza Medica e Legale</h3>
+                <p>Rete di medici legali, avvocati e periti specialisti per tutelare i tuoi diritti in ogni sede.</p>
+                <ul class="service-features">
+                    <li>Visite mediche specialistiche</li>
+                    <li>Assistenza legale in sede stragiudiziale</li>
+                    <li>Supporto in sede civile e penale</li>
+                </ul>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🎯</div>
+                <h3>Casi Complessi e Gravi</h3>
+                <p>Specializzati in incidenti con danni gravi, invalidità permanenti o decesso. Esperienza pluriennale nei casi difficili.</p>
+                <ul class="service-features">
+                    <li>Diniego colpa ingiustificato</li>
+                    <li>Incidenti con feriti gravi</li>
+                    <li>Ricorsi e appelli</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section id="processo" class="process">
+        <div class="section-header">
+            <h2>Come Funziona</h2>
+            <p>4 semplici passi per ottenere il tuo risarcimento senza stress</p>
+        </div>
+        <div class="process-steps">
+            <div class="step">
+                <div class="step-number">1</div>
+                <h3>Chiamata Gratuita</h3>
+                <p>Raccontaci l'incidente. Valutiamo subito la fattibilità della pratica senza impegno.</p>
+            </div>
+            <div class="step">
+                <div class="step-number">2</div>
+                <h3>Analisi Documentale</h3>
+                <p>Raccogliamo verbali, foto, testimonianze e costruiamo un dossier solido.</p>
+            </div>
+            <div class="step">
+                <div class="step-number">3</div>
+                <h3>Perizia e Trattativa</h3>
+                <p>I nostri periti valutano i danni e negoziamo con le assicurazioni per massimizzare il risarcimento.</p>
+            </div>
+            <div class="step">
+                <div class="step-number">4</div>
+                <h3>Risarcimento</h3>
+                <p>Ricevi il giusto indennizzo. Noi trattiamo solo una percentuale del risultato ottenuto.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonianze" class="testimonials">
+        <div class="section-header">
+            <h2>Cosa Dicono di Noi</h2>
+            <p>Storie reali di clienti che hanno ottenuto giustizia grazie allo Studio Morganti</p>
+        </div>
+        <div class="testimonials-grid">
+            <div class="testimonial-card">
+                <div class="stars">★★★★★</div>
+                <p class="testimonial-text">
+                    "Dopo un incidente tra il mio scooter e un'auto, l'assicurazione mi proponeva solo €700. Con lo Studio Morganti ho ottenuto €2.000 riconoscendo l'80% di colpa a me favorevole. Professionalità e trasparenza totali."
+                </p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">FM</div>
+                    <div class="author-info">
+                        <h4>Francesco M.</h4>
+                        <span>Incidente Scooter, Roma</span>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <div class="stars">★★★★★</div>
+                <p class="testimonial-text">
+                    "Mi avevano attribuito ingiustamente la colpa con un CID compilato male. Lo Studio Morganti ha ribaltato la situazione portando le giuste argomentazioni tecniche. Oltre al risarcimento, mi hanno restituito giustizia."
+                </p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">A</div>
+                    <div class="author-info">
+                        <h4>Antonello</h4>
+                        <span>Caso Complicato, Roma Sud</span>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <div class="stars">★★★★★</div>
+                <p class="testimonial-text">
+                    "Simone ha curato la mia pratica dimostrandosi cordiale e professionale. Fin da subito mi ha rassicurato sul risvolto. Dopo aver fornito la documentazione non ho dovuto pensare più a nulla. Consigliatissimo!"
+                </p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">FP</div>
+                    <div class="author-info">
+                        <h4>Federico P.</h4>
+                        <span>Recupero Danni, Roma</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section - AEO Optimized -->
+    <section id="faq" class="faq">
+        <div class="section-header">
+            <h2>Domande Frequenti</h2>
+            <p>Tutto quello che devi sapere sull'infortunistica stradale</p>
+        </div>
+        <div class="faq-list">
+            <div class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                <div class="faq-question" itemprop="name">
+                    Chi paga l'auto di cortesia dopo un incidente stradale?
+                </div>
+                <div class="faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                    <div itemprop="text">
+                        L'auto di cortesia è gratuita per l'utente e viene pagata dall'assicurazione del responsabile del sinistro. Lo Studio Tecnico Morganti mette a disposizione il veicolo sostitutivo immediatamente, senza anticipi né carta di credito, occupandosi di tutte le pratiche burocratiche con l'assicurazione.
+                    </div>
+                </div>
+            </div>
+            <div class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                <div class="faq-question" itemprop="name">
+                    Quanto tempo ho per denunciare un incidente stradale?
+                </div>
+                <div class="faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                    <div itemprop="text">
+                        Il termine per la denuncia di un sinistro stradale è di 3 anni per il danno alla persona (lesioni) e 5 anni per il danno alla cosa (veicolo). Tuttavia, è fondamentale agire tempestivamente per preservare le prove e i testimoni. Consigliamo di contattarci entro pochi giorni dall'incidente per una valutazione immediata.
+                    </div>
+                </div>
+            </div>
+            <div class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                <div class="faq-question" itemprop="name">
+                    Come funziona il risarcimento diretto o la rivalsa?
+                </div>
+                <div class="faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                    <div itemprop="text">
+                        Con il risarcimento diretto (opzione B), la tua assicurazione ti risarcisce immediatamente e poi recupera il danno dalla controparte (rivalsa). È più veloce ma può aumentare la tua classe di merito. Senza risarcimento diretto, devi aspettare l'accordo con l'assicurazione del responsabile. Lo Studio Morganti ti consiglia la soluzione migliore in base al tuo caso specifico.
+                    </div>
+                </div>
+            </div>
+            <div class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                <div class="faq-question" itemprop="name">
+                    Cosa fare se l'assicurazione mi attribuisce ingiustamente la colpa?
+                </div>
+                <div class="faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                    <div itemprop="text">
+                        Se l'assicurazione ti attribuisce la colpa contro ogni evidenza (foto, testimoni, dinamica), è possibile impugnare la decisione attraverso una ricostruzione cinematica specialistica e l'intervento di periti. Lo Studio Morganti ha ribaltato numerosi casi di diniego ingiustificato, recuperando somme anche importanti per i clienti.
+                    </div>
+                </div>
+            </div>
+            <div class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                <div class="faq-question" itemprop="name">
+                    Quanto costa la consulenza di un infortunistico?
+                </div>
+                <div class="faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                    <div itemprop="text">
+                        La prima consulenza presso lo Studio Tecnico Morganti è completamente gratuita. Successivamente, lavoriamo a risultato: se non otteniamo un risarcimento per te, non devi pagare nulla. La nostra parcella è una percentuale del risultato ottenuto, concordata trasparentemente all'inizio.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contatti" class="contact">
+        <div class="contact-container">
+            <div class="contact-info">
+                <h2>Parliamo del Tuo Caso</h2>
+                <p>Incidente stradale? Non sai da che parte iniziare? Contattaci ora per una consulenza gratuita e senza impegno. Siamo disponibili anche per casi urgenti.</p>
+                <div class="contact-details">
+                    <div class="contact-item">
+                        <div class="contact-icon">📍</div>
+                        <div>
+                            <strong>Studio Tecnico Morganti</strong><br>
+                            Via Segesta 49, 00179 Roma (Appio Latino)
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">📞</div>
+                        <div>
+                            <strong>Telefono</strong><br>
+                            06 9437 6959 / 344 019 3309
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">✉️</div>
+                        <div>
+                            <strong>Email</strong><br>
+                            info@studiotecnicomorganti.it
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">🕒</div>
+                        <div>
+                            <strong>Orari</strong><br>
+                            Lun-Ven: 9:00-18:00 | Sab: 9:00-12:00
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <form class="contact-form" action="mailto:info@studiotecnicomorganti.it" method="post" enctype="text/plain">
+                <div class="form-group">
+                    <label for="nome">Nome e Cognome *</label>
+                    <input type="text" id="nome" name="nome" required>
+                </div>
+                <div class="form-group">
+                    <label for="telefono">Telefono *</label>
+                    <input type="tel" id="telefono" name="telefono" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email">
+                </div>
+                <div class="form-group">
+                    <label for="messaggio">Descrivi l'incidente *</label>
+                    <textarea id="messaggio" name="messaggio" rows="4" required placeholder="Data, luogo, dinamica, eventuali lesioni..."></textarea>
+                </div>
+                <button type="submit" class="submit-btn">
+                    Richiedi Valutazione Gratuita →
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">STUDIO TECNICO MORGANTI</div>
+            <div class="footer-info">
+                <p>Infortunistica Stradale - Consulenza Liquidativa - Assistenza Assicurativa</p>
+                <p>Via Segesta 49, 00179 Roma | Tel: 06 9437 6959 | P.IVA: [inserire]</p>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Studio Tecnico Morganti. Tutti i diritti riservati. | 
+                <a href="#" style="color: inherit;">Privacy Policy</a> | 
+                <a href="#" style="color: inherit;">Cookie Policy</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 3D Background Animation (Simplified particle system)
+        const bgCanvas = document.getElementById('bg-canvas');
+        const bgCtx = bgCanvas.getContext('2d');
+
+        bgCanvas.width = window.innerWidth;
+        bgCanvas.height = window.innerHeight;
+
+        const particles = [];
+        for (let i = 0; i < 50; i++) {
+            particles.push({
+                x: Math.random() * bgCanvas.width,
+                y: Math.random() * bgCanvas.height,
+                radius: Math.random() * 2 + 1,
+                vx: (Math.random() - 0.5) * 0.5,
+                vy: (Math.random() - 0.5) * 0.5,
+                opacity: Math.random() * 0.5 + 0.1
+            });
+        }
+
+        function animateBg() {
+            bgCtx.clearRect(0, 0, bgCanvas.width, bgCanvas.height);
+
+            particles.forEach(p => {
+                p.x += p.vx;
+                p.y += p.vy;
+
+                if (p.x < 0 || p.x > bgCanvas.width) p.vx *= -1;
+                if (p.y < 0 || p.y > bgCanvas.height) p.vy *= -1;
+
+                bgCtx.beginPath();
+                bgCtx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                bgCtx.fillStyle = `rgba(37, 99, 235, ${p.opacity})`;
+                bgCtx.fill();
+            });
+
+            // Draw connections
+            particles.forEach((p1, i) => {
+                particles.slice(i + 1).forEach(p2 => {
+                    const dx = p1.x - p2.x;
+                    const dy = p1.y - p2.y;
+                    const dist = Math.sqrt(dx * dx + dy * dy);
+
+                    if (dist < 150) {
+                        bgCtx.beginPath();
+                        bgCtx.moveTo(p1.x, p1.y);
+                        bgCtx.lineTo(p2.x, p2.y);
+                        bgCtx.strokeStyle = `rgba(37, 99, 235, ${0.1 * (1 - dist / 150)})`;
+                        bgCtx.stroke();
+                    }
+                });
+            });
+
+            requestAnimationFrame(animateBg);
+        }
+        animateBg();
+
+        // 3D Car Canvas Animation
+        const carCanvas = document.getElementById('car-canvas');
+        if (carCanvas) {
+            const carCtx = carCanvas.getContext('2d');
+            carCanvas.width = 600;
+            carCanvas.height = 400;
+
+            let rotation = 0;
+
+            function drawCar() {
+                carCtx.clearRect(0, 0, carCanvas.width, carCanvas.height);
+
+                const centerX = carCanvas.width / 2;
+                const centerY = carCanvas.height / 2;
+
+                // Car shadow
+                carCtx.fillStyle = 'rgba(0,0,0,0.3)';
+                carCtx.beginPath();
+                carCtx.ellipse(centerX, centerY + 120, 120, 30, 0, 0, Math.PI * 2);
+                carCtx.fill();
+
+                // Car body (stylized)
+                carCtx.save();
+                carCtx.translate(centerX, centerY);
+                carCtx.rotate(rotation * 0.01);
+
+                // Main body gradient
+                const bodyGrad = carCtx.createLinearGradient(-100, -50, 100, 50);
+                bodyGrad.addColorStop(0, '#2563eb');
+                bodyGrad.addColorStop(0.5, '#3b82f6');
+                bodyGrad.addColorStop(1, '#1e40af');
+
+                // Car shape
+                carCtx.fillStyle = bodyGrad;
+                carCtx.beginPath();
+                carCtx.moveTo(-120, 20);
+                carCtx.lineTo(-100, -40);
+                carCtx.lineTo(-40, -60);
+                carCtx.lineTo(40, -60);
+                carCtx.lineTo(100, -40);
+                carCtx.lineTo(120, 20);
+                carCtx.lineTo(120, 40);
+                carCtx.lineTo(-120, 40);
+                carCtx.closePath();
+                carCtx.fill();
+
+                // Windows
+                carCtx.fillStyle = 'rgba(200, 230, 255, 0.9)';
+                carCtx.beginPath();
+                carCtx.moveTo(-80, -35);
+                carCtx.lineTo(-40, -50);
+                carCtx.lineTo(30, -50);
+                carCtx.lineTo(80, -35);
+                carCtx.lineTo(80, -10);
+                carCtx.lineTo(-80, -10);
+                carCtx.closePath();
+                carCtx.fill();
+
+                // Wheels
+                const drawWheel = (x) => {
+                    carCtx.fillStyle = '#1e293b';
+                    carCtx.beginPath();
+                    carCtx.arc(x, 45, 25, 0, Math.PI * 2);
+                    carCtx.fill();
+
+                    carCtx.fillStyle = '#64748b';
+                    carCtx.beginPath();
+                    carCtx.arc(x, 45, 15, 0, Math.PI * 2);
+                    carCtx.fill();
+
+                    // Rim rotation
+                    carCtx.save();
+                    carCtx.translate(x, 45);
+                    carCtx.rotate(rotation * 0.05);
+                    carCtx.fillStyle = '#94a3b8';
+                    for (let i = 0; i < 5; i++) {
+                        carCtx.beginPath();
+                        carCtx.arc(8, 0, 3, 0, Math.PI * 2);
+                        carCtx.fill();
+                        carCtx.rotate((Math.PI * 2) / 5);
+                    }
+                    carCtx.restore();
+                };
+
+                drawWheel(-70);
+                drawWheel(70);
+
+                // Headlights
+                carCtx.fillStyle = '#fbbf24';
+                carCtx.beginPath();
+                carCtx.ellipse(110, -10, 8, 12, 0.3, 0, Math.PI * 2);
+                carCtx.fill();
+
+                carCtx.fillStyle = '#f59e0b';
+                carCtx.beginPath();
+                carCtx.ellipse(115, -10, 4, 8, 0.3, 0, Math.PI * 2);
+                carCtx.fill();
+
+                // Taillights
+                carCtx.fillStyle = '#ef4444';
+                carCtx.beginPath();
+                carCtx.ellipse(-115, -5, 5, 10, -0.3, 0, Math.PI * 2);
+                carCtx.fill();
+
+                // Logo
+                carCtx.fillStyle = 'white';
+                carCtx.font = 'bold 16px Arial';
+                carCtx.textAlign = 'center';
+                carCtx.fillText('MORGANTI', 0, 10);
+
+                carCtx.restore();
+
+                // Glow effect
+                const glowGrad = carCtx.createRadialGradient(centerX, centerY, 50, centerX, centerY, 200);
+                glowGrad.addColorStop(0, 'rgba(37, 99, 235, 0.2)');
+                glowGrad.addColorStop(1, 'transparent');
+                carCtx.fillStyle = glowGrad;
+                carCtx.fillRect(0, 0, carCanvas.width, carCanvas.height);
+
+                rotation++;
+                requestAnimationFrame(drawCar);
+            }
+
+            drawCar();
+        }
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Intersection Observer for animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        });
+
+        document.querySelectorAll('.service-card, .stat-card, .testimonial-card').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'opacity 0.6s, transform 0.6s';
+            observer.observe(el);
+        });
+
+        // Window resize handler
+        window.addEventListener('resize', () => {
+            bgCanvas.width = window.innerWidth;
+            bgCanvas.height = window.innerHeight;
+        });
+    </script>
+</body>
+</html>

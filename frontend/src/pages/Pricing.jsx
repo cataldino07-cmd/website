@@ -1,10 +1,29 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { Check, Star } from "lucide-react";
+import { api, formatError } from "@/lib/api";
+import { useAuth } from "@/context/AuthContext";
+import { toast } from "sonner";
 
 export default function Pricing() {
   const [yearly, setYearly] = useState(false);
+  const { user } = useAuth();
+  const navigate = useNavigate();
+  const [busy, setBusy] = useState(null);
   const price = (m) => yearly ? Math.round(m * 12 * 0.8) : m;
+
+  const buy = async (plan) => {
+    if (!user) { navigate("/signup"); return; }
+    setBusy(plan);
+    try {
+      const lookup_key = `${plan}_${yearly ? "yearly" : "monthly"}`;
+      const { data } = await api.post("/payments/checkout", { lookup_key, origin_url: window.location.origin });
+      window.location.href = data.checkout_url;
+    } catch (err) {
+      toast.error(formatError(err.response?.data?.detail) || err.message);
+      setBusy(null);
+    }
+  };
 
   return (
     <div className="max-w-6xl mx-auto px-6 md:px-10 py-16 md:py-24">
@@ -36,7 +55,7 @@ export default function Pricing() {
           "PDF export",
           "30-day history",
           "No watermark",
-        ]} cta={<Link to="/signup" className="btn-amber w-full block text-center" data-testid="plan-pro-cta">Get Pro</Link>} testId="plan-pro" />
+        ]} cta={<button onClick={()=>buy("pro")} disabled={busy==="pro"} className="btn-amber w-full block text-center" data-testid="plan-pro-cta">{busy==="pro" ? "…" : "Get Pro"}</button>} testId="plan-pro" />
 
         {/* Studio */}
         <PlanCard name="Studio" price={`€${price(29)}`} suffix={yearly ? "/yr" : "/mo"} strike={yearly ? "€348/yr" : null} note="For teams & agencies" features={[
@@ -47,7 +66,7 @@ export default function Pricing() {
           "Private notes",
           "API access",
           "Priority support",
-        ]} cta={<Link to="/signup" className="btn-ghost w-full block text-center" data-testid="plan-studio-cta">Get Studio</Link>} testId="plan-studio" />
+        ]} cta={<button onClick={()=>buy("studio")} disabled={busy==="studio"} className="btn-ghost w-full block text-center" data-testid="plan-studio-cta">{busy==="studio" ? "…" : "Get Studio"}</button>} testId="plan-studio" />
       </div>
 
       <div className="mt-16 cc-card p-8 text-center">

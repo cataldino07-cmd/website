@@ -13,6 +13,7 @@ import Report from "@/pages/Report";
 import HowItWorks from "@/pages/HowItWorks";
 import AuthCallback from "@/pages/AuthCallback";
 import ChoosePlan from "@/pages/ChoosePlan";
+import PaymentSuccess from "@/pages/PaymentSuccess";
 
 function Protected({ children, requirePlan }) {
   const { user, loading } = useAuth();
@@ -34,6 +35,7 @@ function AppRouter() {
         <Route path="/pricing" element={<Pricing />} />
         <Route path="/how-it-works" element={<HowItWorks />} />
         <Route path="/choose-plan" element={<Protected><ChoosePlan /></Protected>} />
+        <Route path="/payment/success" element={<Protected><PaymentSuccess /></Protected>} />
         <Route path="/dashboard" element={<Protected requirePlan><Dashboard /></Protected>} />
         <Route path="/upload" element={<Protected requirePlan><Upload /></Protected>} />
         <Route path="/analyzing" element={<Protected requirePlan><Analyzing /></Protected>} />

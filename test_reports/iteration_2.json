@@ -1,0 +1,26 @@
+{
+  "summary": "Verified Stripe checkout integration end-to-end. All 4 lookup keys create real cs_test_ sessions with EUR pricing; auth guard, invalid-key guard, status polling, plan/upgrade admin restriction, DB record, Pricing page yearly toggle, and Pricing/ChoosePlan buy flows all pass.",
+  "tested_scope": ["backend", "frontend", "integration", "auth"],
+  "passed": [
+    "POST /api/payments/checkout unauthenticated -> 401",
+    "POST /api/payments/checkout pro_monthly -> 200, checkout_url starts with https://checkout.stripe.com/, session_id=cs_test_...",
+    "POST /api/payments/checkout pro_yearly -> 200 (valid Stripe session)",
+    "POST /api/payments/checkout studio_monthly -> 200 (valid Stripe session)",
+    "POST /api/payments/checkout studio_yearly -> 200 (valid Stripe session)",
+    "POST /api/payments/checkout invalid_key -> 400 {detail:'Unknown plan'}",
+    "GET /api/payments/status/{sid} -> {status:'initiated', payment_status:'pending', plan:'pro', billing:'monthly'}",
+    "db.payment_transactions record persisted with lookup_key=pro_monthly, plan=pro, billing=monthly, amount=1200, currency=eur, status=initiated, payment_status=pending, user_id linked",
+    "Regular user POST /api/plan/upgrade -> 403 'Use Stripe checkout to upgrade'",
+    "Admin POST /api/plan/upgrade -> 200 (still allowed)",
+    "Pricing page: anonymous 'Get Pro' click navigates to /signup",
+    "Pricing page: yearly toggle shows €115/yr for Pro and €278/yr for Studio (12*12*0.8, 29*12*0.8)",
+    "Pricing page (admin logged in): 'Get Pro' -> POST /api/payments/checkout 200, browser navigates to checkout.stripe.com (confirmed via aborted route)",
+    "ChoosePlan page (fresh user): 'Get Studio' -> POST /api/payments/checkout 200, browser navigates to Stripe"
+  ],
+  "failed": [],
+  "action_items": [],
+  "success_rate": {"backend": "100%", "frontend": "100%"},
+  "retest_needed": false,
+  "full_testing_deferred": true,
+  "notes": "Did NOT complete Stripe hosted checkout page per instructions. Stripe redirect verified by intercepting checkout.stripe.com route + observing browser navigation attempt. STRIPE_SECRET_KEY loaded from env; managed_payments={enabled:true} path used for pro_monthly (verified via existing curl mention in problem)."
+}

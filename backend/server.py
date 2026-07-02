@@ -9,6 +9,7 @@ import json
 import bcrypt
 import jwt as pyjwt
 import logging
+import stripe
 import requests as http_requests
 from datetime import datetime, timezone, timedelta
 from typing import List, Optional
@@ -18,6 +19,15 @@ from starlette.middleware.cors import CORSMiddleware
 from motor.motor_asyncio import AsyncIOMotorClient
 from pydantic import BaseModel, EmailStr, Field
 from emergentintegrations.llm.chat import LlmChat, UserMessage
+
+stripe.api_key = os.environ.get("STRIPE_SECRET_KEY") or "sk_test_emergent"
+STRIPE_WEBHOOK_SECRET = os.environ.get("STRIPE_WEBHOOK_SECRET", "")
+LOOKUP_TO_PLAN = {
+    "pro_monthly": ("pro", "monthly"),
+    "pro_yearly": ("pro", "yearly"),
+    "studio_monthly": ("studio", "monthly"),
+    "studio_yearly": ("studio", "yearly"),
+}
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger("cutcritic")
@@ -158,6 +168,10 @@ class UpgradeIn(BaseModel):
     plan: str  # pro | studio
     billing: str = "monthly"
 
+class CheckoutIn(BaseModel):
+    lookup_key: str
+    origin_url: str
+
 def public_user(u: dict) -> dict:
     return {
         "user_id": u["user_id"],
@@ -286,9 +300,12 @@ async def start_trial(request: Request):
 
 @api.post("/plan/upgrade")
 async def upgrade(payload: UpgradeIn, request: Request):
+    # Kept for legacy/admin — regular users should go through /payments/checkout
     user = await get_current_user(request)
     if payload.plan not in ("pro", "studio"):
         raise HTTPException(status_code=400, detail="Invalid plan")
+    if user.get("email") != os.environ.get("ADMIN_EMAIL"):
+        raise HTTPException(status_code=403, detail="Use Stripe checkout to upgrade")
     await db.users.update_one(
         {"user_id": user["user_id"]},
         {"$set": {"plan": payload.plan, "billing": payload.billing, "upgraded_at": datetime.now(timezone.utc).isoformat()}},
@@ -456,6 +473,115 @@ async def get_analysis(analysis_id: str, request: Request):
     if not a:
         raise HTTPException(status_code=404, detail="Not found")
     return a
+
+# ---------- Payments (Stripe SMP) ----------
+@api.post("/payments/checkout")
+async def create_checkout(payload: CheckoutIn, request: Request):
+    user = await get_current_user(request)
+    if payload.lookup_key not in LOOKUP_TO_PLAN:
+        raise HTTPException(status_code=400, detail="Unknown plan")
+    prices = stripe.Price.list(lookup_keys=[payload.lookup_key], active=True, limit=1).data
+    if not prices:
+        raise HTTPException(status_code=500, detail=f"Price not found: {payload.lookup_key}")
+    price = prices[0]
+    plan, billing = LOOKUP_TO_PLAN[payload.lookup_key]
+    kwargs = dict(
+        line_items=[{"price": price.id, "quantity": 1}],
+        mode="subscription",
+        success_url=f"{payload.origin_url}/payment/success?session_id={{CHECKOUT_SESSION_ID}}",
+        cancel_url=f"{payload.origin_url}/pricing",
+        customer_email=user["email"],
+        metadata={"user_id": user["user_id"], "plan": plan, "billing": billing, "lookup_key": payload.lookup_key},
+        subscription_data={"metadata": {"user_id": user["user_id"], "plan": plan, "billing": billing}},
+    )
+    try:
+        session = stripe.checkout.Session.create(**kwargs, managed_payments={"enabled": True})
+    except stripe.error.InvalidRequestError as e:
+        msg = (e.user_message or "").lower()
+        if "managed payments" in msg or "ineligible" in msg:
+            session = stripe.checkout.Session.create(**kwargs, automatic_tax={"enabled": True}, billing_address_collection="required")
+        else:
+            raise HTTPException(status_code=500, detail=str(e.user_message or e))
+    await db.payment_transactions.insert_one({
+        "session_id": session.id,
+        "user_id": user["user_id"],
+        "lookup_key": payload.lookup_key,
+        "plan": plan,
+        "billing": billing,
+        "amount": (price.unit_amount or 0),
+        "currency": price.currency,
+        "status": "initiated",
+        "payment_status": "pending",
+        "created_at": datetime.now(timezone.utc).isoformat(),
+        "updated_at": datetime.now(timezone.utc).isoformat(),
+    })
+    return {"checkout_url": session.url, "session_id": session.id}
+
+@api.get("/payments/status/{session_id}")
+async def payments_status(session_id: str):
+    record = await db.payment_transactions.find_one({"session_id": session_id}, {"_id": 0})
+    if not record:
+        raise HTTPException(status_code=404, detail="Transaction not found")
+    if record.get("payment_status") != "paid":
+        try:
+            s = stripe.checkout.Session.retrieve(session_id)
+            if s.payment_status == "paid" or s.status == "complete":
+                await db.payment_transactions.update_one(
+                    {"session_id": session_id, "payment_status": {"$ne": "paid"}},
+                    {"$set": {"status": "completed", "payment_status": "paid",
+                              "stripe_subscription_id": s.subscription,
+                              "stripe_payment_intent_id": s.payment_intent,
+                              "updated_at": datetime.now(timezone.utc).isoformat()}},
+                )
+                # Promote user's plan
+                await db.users.update_one(
+                    {"user_id": record["user_id"]},
+                    {"$set": {"plan": record["plan"], "billing": record["billing"],
+                              "stripe_subscription_id": s.subscription,
+                              "upgraded_at": datetime.now(timezone.utc).isoformat()}},
+                )
+                record = await db.payment_transactions.find_one({"session_id": session_id}, {"_id": 0})
+        except stripe.error.StripeError:
+            pass
+    return {"session_id": record["session_id"], "status": record["status"], "payment_status": record["payment_status"], "plan": record.get("plan"), "billing": record.get("billing")}
+
+@app.post("/api/stripe/webhook")
+async def stripe_webhook(request: Request):
+    payload = await request.body()
+    sig = request.headers.get("stripe-signature", "")
+    try:
+        event = stripe.Webhook.construct_event(payload, sig, STRIPE_WEBHOOK_SECRET)
+    except stripe.error.SignatureVerificationError:
+        raise HTTPException(status_code=400, detail="Invalid signature")
+    obj, t = event["data"]["object"], event["type"]
+    if t == "checkout.session.completed":
+        result = await db.payment_transactions.find_one_and_update(
+            {"session_id": obj["id"], "payment_status": {"$ne": "paid"}},
+            {"$set": {"status": "completed", "payment_status": obj.get("payment_status","paid"),
+                      "stripe_subscription_id": obj.get("subscription"),
+                      "stripe_payment_intent_id": obj.get("payment_intent"),
+                      "updated_at": datetime.now(timezone.utc).isoformat()}},
+        )
+        if result:
+            await db.users.update_one(
+                {"user_id": result["user_id"]},
+                {"$set": {"plan": result["plan"], "billing": result["billing"],
+                          "stripe_subscription_id": obj.get("subscription"),
+                          "upgraded_at": datetime.now(timezone.utc).isoformat()}},
+            )
+    elif t == "checkout.session.async_payment_succeeded":
+        await db.payment_transactions.update_one({"session_id": obj["id"]},
+            {"$set": {"payment_status": "paid", "updated_at": datetime.now(timezone.utc).isoformat()}})
+    elif t == "checkout.session.async_payment_failed":
+        await db.payment_transactions.update_one({"session_id": obj["id"]},
+            {"$set": {"status":"failed","payment_status":"failed","updated_at":datetime.now(timezone.utc).isoformat()}})
+    elif t == "checkout.session.expired":
+        await db.payment_transactions.update_one({"session_id": obj["id"]},
+            {"$set": {"status":"expired","payment_status":"expired","updated_at":datetime.now(timezone.utc).isoformat()}})
+    elif t == "customer.subscription.deleted":
+        sub_id = obj.get("id")
+        await db.users.update_one({"stripe_subscription_id": sub_id}, {"$set": {"plan": "none"}})
+    return {"status": "ok"}
 
 # ---------- Startup ----------
 @app.on_event("startup")

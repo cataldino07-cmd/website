@@ -25,13 +25,16 @@ export default function ChoosePlan() {
   const upgrade = async (plan) => {
     setBusy(plan);
     try {
-      await api.post("/plan/upgrade", { plan, billing: "monthly" });
-      await refresh();
-      toast.success(`Welcome to CutCritic ${plan === "pro" ? "Pro" : "Studio"}`);
-      navigate("/dashboard");
+      const lookup_key = `${plan}_monthly`;
+      const { data } = await api.post("/payments/checkout", {
+        lookup_key,
+        origin_url: window.location.origin,
+      });
+      window.location.href = data.checkout_url;
     } catch (err) {
       toast.error(formatError(err.response?.data?.detail) || err.message);
-    } finally { setBusy(null); }
+      setBusy(null);
+    }
   };
 
   return (

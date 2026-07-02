@@ -58,6 +58,12 @@ export default function Report() {
     setTimeout(() => window.print(), 250);
   };
 
+  const shareLink = async () => {
+    const url = `${window.location.origin}/share/${id}`;
+    await navigator.clipboard.writeText(url);
+    toast.success("Share link copied — send it to your client");
+  };
+
   return (
     <div className="max-w-4xl mx-auto px-8 md:px-12 py-12">
       <div className="flex items-center justify-between mb-4">

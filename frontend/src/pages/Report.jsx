@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import { api } from "@/lib/api";
-import { CheckCircle2, AlertTriangle, Copy, RefreshCw, ChevronDown, Sparkles, Download, Lock } from "lucide-react";
+import { CheckCircle2, AlertTriangle, Copy, RefreshCw, ChevronDown, Sparkles, Download, Lock, Share2 } from "lucide-react";
 import { toast } from "sonner";
 import { useAuth } from "@/context/AuthContext";
 
@@ -142,6 +142,7 @@ export default function Report() {
 
       <div className="mt-10 flex flex-wrap gap-3 print:hidden">
         <button onClick={copy} className="btn-ghost inline-flex items-center gap-2" data-testid="copy-btn"><Copy className="w-4 h-4" /> Copy report</button>
+        <button onClick={shareLink} className="btn-ghost inline-flex items-center gap-2" data-testid="share-btn"><Share2 className="w-4 h-4" /> Share link</button>
         <button onClick={downloadPdf} className="btn-ghost inline-flex items-center gap-2" data-testid="pdf-btn">
           {isPaid ? <Download className="w-4 h-4" /> : <Lock className="w-4 h-4" />} Download PDF {!isPaid && <span className="text-xs text-cc-muted">(Pro)</span>}
         </button>

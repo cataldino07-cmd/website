@@ -474,6 +474,14 @@ async def get_analysis(analysis_id: str, request: Request):
         raise HTTPException(status_code=404, detail="Not found")
     return a
 
+@api.get("/share/{analysis_id}")
+async def public_share(analysis_id: str):
+    """Public read-only report. analysis_id is an unguessable UUID = the share token."""
+    a = await db.analyses.find_one({"analysis_id": analysis_id}, {"_id": 0, "user_id": 0, "video_id": 0, "context": 0})
+    if not a:
+        raise HTTPException(status_code=404, detail="Report not found")
+    return a
+
 # ---------- Payments (Stripe SMP) ----------
 @api.post("/payments/checkout")
 async def create_checkout(payload: CheckoutIn, request: Request):

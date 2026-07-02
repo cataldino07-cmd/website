@@ -16,6 +16,7 @@ import AuthCallback from "@/pages/AuthCallback";
 import ChoosePlan from "@/pages/ChoosePlan";
 import PaymentSuccess from "@/pages/PaymentSuccess";
 import Legal from "@/pages/Legal";
+import Share from "@/pages/Share";
 
 function Protected({ children, requirePlan }) {
   const { user, loading } = useAuth();
@@ -51,6 +52,7 @@ function AppRouter() {
 
       {/* Full-screen (no shell) */}
       <Route path="/analyzing" element={<Protected requirePlan><Analyzing /></Protected>} />
+      <Route path="/share/:id" element={<Share />} />
 
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>

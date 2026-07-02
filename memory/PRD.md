@@ -39,10 +39,17 @@ Build a premium web app called CutCritic — an AI feedback platform for video e
 - Claude Sonnet 4.5 integration for structured JSON feedback report
 
 ## Deferred / Backlog
-- P1: Real Stripe checkout (currently mocked upgrade — sets plan directly)
-- P1: PDF export of report (Pro/Studio benefit)
+- P1: Add PDF export of report (Pro/Studio benefit)
 - P2: Batch analysis + version comparison (Studio)
 - P2: Team workspace + private notes
 - P2: API access for Studio
 - P3: Streaming AI response
 - P3: Watermark for free trial reports
+
+## Feb 2026 — Stripe added
+- Provisioned Stripe claimable sandbox (Italy, EUR) with 4 recurring prices: pro_monthly €12, pro_yearly €115, studio_monthly €29, studio_yearly €278
+- Tax handling: **SMP enabled** (Stripe manages tax, compliance, fraud, disputes — +3.5%/transaction) with automatic Stripe Tax fallback
+- New backend endpoints: POST /api/payments/checkout, GET /api/payments/status/{session_id}, POST /api/stripe/webhook (idempotent)
+- Frontend: Pricing + ChoosePlan Get Pro/Studio buttons redirect to real Stripe checkout; /payment/success polls status and upgrades user
+- Old /api/plan/upgrade restricted to admin (legacy)
+- Sandbox onboarding URL (share with client to claim real account): [claim your Stripe account](https://dashboard.stripe.com/onboard_sandbox/YWNjdF8xVG83ODFCQlVld2E4blRzLDE3ODM)

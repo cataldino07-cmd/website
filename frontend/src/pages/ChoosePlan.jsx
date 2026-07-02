@@ -66,7 +66,7 @@ export default function ChoosePlan() {
 
 function PlanBox({ name, price, note, features, onClick, busy, label, featured, testId }) {
   return (
-    <div className={`cc-card p-8 relative flex flex-col ${featured ? "border-cc-accent/70 shadow-[0_20px_60px_rgba(232,131,15,0.20)]" : ""}`} data-testid={testId}>
+    <div className={`cc-card p-8 relative flex flex-col ${featured ? "border-cc-accent/70 shadow-[0_20px_60px_rgba(232,131,15,0.20)]" : ""}`}>
       {featured && <div className="badge-pro absolute -top-3 left-8 flex items-center gap-1"><Star className="w-3 h-3" /> Most Popular</div>}
       <div className="font-serif text-3xl">{name}</div>
       <div className="text-sm text-cc-muted mt-1">{note}</div>
@@ -74,7 +74,7 @@ function PlanBox({ name, price, note, features, onClick, busy, label, featured, 
       <ul className="mt-6 space-y-3 text-sm flex-1">
         {features.map((f) => <li key={f} className="flex gap-2"><Check className="w-4 h-4 text-cc-accent mt-0.5 shrink-0" /> {f}</li>)}
       </ul>
-      <button disabled={!!busy} onClick={onClick} className={`mt-8 w-full ${featured ? "btn-amber" : "btn-ghost"}`}>{busy ? "…" : label}</button>
+      <button disabled={!!busy} onClick={onClick} data-testid={testId} className={`mt-8 w-full ${featured ? "btn-amber" : "btn-ghost"}`}>{busy ? "…" : label}</button>
     </div>
   );
 }

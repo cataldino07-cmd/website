@@ -53,12 +53,12 @@ export default function ChoosePlan() {
         />
         <PlanBox
           featured
-          name="Pro" price="€12/mo" note="For freelance editors"
+          name="Pro" price="€25/mo" note="For freelance editors"
           features={["Unlimited analyses", "Full report", "All focus areas", "Tone customization", "PDF export"]}
           onClick={()=>upgrade("pro")} busy={busy==="pro"} label="Get Pro" testId="choose-pro"
         />
         <PlanBox
-          name="Studio" price="€29/mo" note="For teams & agencies"
+          name="Studio" price="€50/mo" note="For teams & agencies"
           features={["Everything in Pro", "Batch analysis", "Version compare", "API access"]}
           onClick={()=>upgrade("studio")} busy={busy==="studio"} label="Get Studio" testId="choose-studio"
         />

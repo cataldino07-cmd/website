@@ -73,8 +73,8 @@ export default function Home() {
         <div className="grid md:grid-cols-3 gap-6">
           {[
             { name: "Free Trial", price: "€0", note: "14 days · 3 uploads", features: ["Basic feedback", "Watermarked report"] },
-            { name: "Pro", price: "€12", suffix:"/mo", featured: true, note: "For freelance editors", features: ["Unlimited analyses", "PDF export", "Tone customization", "30-day history"] },
-            { name: "Studio", price: "€29", suffix:"/mo", note: "For teams & agencies", features: ["Everything in Pro", "Batch analysis", "Version comparison", "API access"] },
+            { name: "Pro", price: "€25", suffix:"/mo", featured: true, note: "For freelance editors", features: ["Unlimited analyses", "PDF export", "Tone customization", "30-day history"] },
+            { name: "Studio", price: "€50", suffix:"/mo", note: "For teams & agencies", features: ["Everything in Pro", "Batch analysis", "Version comparison", "API access"] },
           ].map((p) => (
             <div key={p.name} className={`cc-card p-8 relative ${p.featured ? "border-cc-accent/60 shadow-[0_20px_60px_rgba(232,131,15,0.15)]" : ""}`} data-testid={`price-preview-${p.name.toLowerCase().replace(" ","-")}`}>
               {p.featured && <div className="badge-pro absolute -top-3 left-8">Most Popular</div>}

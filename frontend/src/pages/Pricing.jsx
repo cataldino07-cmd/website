@@ -11,7 +11,6 @@ export default function Pricing() {
   const navigate = useNavigate();
   const [busy, setBusy] = useState(null);
   const price = (m) => yearly ? Math.round(m * 12 * 0.8) : m;
-
   const buy = async (plan) => {
     if (!user) { navigate("/signup"); return; }
     setBusy(plan);
@@ -47,7 +46,7 @@ export default function Pricing() {
         ]} cta={<Link to="/signup" className="btn-ghost w-full block text-center" data-testid="plan-free-cta">Start trial</Link>} testId="plan-free" />
 
         {/* Pro */}
-        <PlanCard featured name="Pro" price={`€${price(12)}`} suffix={yearly ? "/yr" : "/mo"} strike={yearly ? "€144/yr" : null} note="For freelance editors" features={[
+        <PlanCard featured name="Pro" price={`€${price(25)}`} suffix={yearly ? "/yr" : "/mo"} strike={yearly ? "€300/yr" : null} note="For freelance editors" features={[
           "Unlimited analyses",
           "Full feedback report",
           "All focus areas",
@@ -58,7 +57,7 @@ export default function Pricing() {
         ]} cta={<button onClick={()=>buy("pro")} disabled={busy==="pro"} className="btn-amber w-full block text-center" data-testid="plan-pro-cta">{busy==="pro" ? "…" : "Get Pro"}</button>} testId="plan-pro" />
 
         {/* Studio */}
-        <PlanCard name="Studio" price={`€${price(29)}`} suffix={yearly ? "/yr" : "/mo"} strike={yearly ? "€348/yr" : null} note="For teams & agencies" features={[
+        <PlanCard name="Studio" price={`€${price(50)}`} suffix={yearly ? "/yr" : "/mo"} strike={yearly ? "€600/yr" : null} note="For teams & agencies" features={[
           "Everything in Pro",
           "Batch video analysis",
           "Version comparison",

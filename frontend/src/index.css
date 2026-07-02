@@ -123,3 +123,31 @@ hr { border-color: rgba(255,255,255,0.08); }
 }
 
 .dot { width: 8px; height: 8px; border-radius: 50%; display:inline-block; }
+
+/* PDF export via browser print — Pro/Studio feature */
+@media print {
+  html, body, #root {
+    background: #ffffff !important;
+    color: #0E0D0C !important;
+    font-family: 'Instrument Serif', Georgia, serif;
+  }
+  .grain::before, aside, header, footer, .print\:hidden { display: none !important; }
+  main { padding: 0 !important; }
+  .cc-card {
+    background: #ffffff !important;
+    border: 1px solid #d4d4d4 !important;
+    box-shadow: none !important;
+    page-break-inside: avoid;
+  }
+  .text-cc-muted { color: #555 !important; }
+  .text-cc-accent { color: #B8660B !important; }
+  .text-cc-positive { color: #1a8a68 !important; }
+  .text-cc-critical { color: #b03e3e !important; }
+  .progress-bar { background: #eee !important; }
+  .progress-bar > div { background: #B8660B !important; }
+  .badge-pro { color: #B8660B !important; border-color: #B8660B !important; background: #fff4e6 !important; }
+  .chip { border-color: #d4d4d4 !important; color: #333 !important; }
+  .chip.active { background: #fff4e6 !important; color: #B8660B !important; border-color: #B8660B !important; }
+  a { color: inherit !important; text-decoration: none !important; }
+  h1, h2 { page-break-after: avoid; }
+}

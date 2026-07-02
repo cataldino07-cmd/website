@@ -51,7 +51,7 @@ export default function Layout() {
       {!onDark && (
         <footer className="border-t border-white/[0.06] py-10 mt-16">
           <div className="max-w-7xl mx-auto px-6 md:px-10">
-            <div className="grid md:grid-cols-4 gap-8 text-sm">
+            <div className="grid md:grid-cols-3 gap-8 text-sm">
               <div>
                 <div className="font-serif text-2xl text-cc-text mb-3">CutCritic</div>
                 <p className="text-cc-muted leading-relaxed">A second pair of expert eyes for editors.</p>
@@ -70,15 +70,6 @@ export default function Layout() {
                   <li><Link to="/legal/privacy" className="hover:text-cc-accent" data-testid="footer-privacy">Privacy Policy</Link></li>
                   <li><Link to="/legal/terms" className="hover:text-cc-accent" data-testid="footer-terms">Terms of Service</Link></li>
                   <li><Link to="/legal/cookies" className="hover:text-cc-accent" data-testid="footer-cookies">Cookie Policy</Link></li>
-                </ul>
-              </div>
-              <div>
-                <div className="text-xs uppercase tracking-widest text-cc-muted mb-3">Company</div>
-                <ul className="space-y-2 text-cc-muted text-xs leading-relaxed">
-                  <li>[TUA RAGIONE SOCIALE]</li>
-                  <li>[TUA SEDE LEGALE, ITALIA]</li>
-                  <li>P.IVA [TUA P.IVA]</li>
-                  <li><a href="mailto:support@cutcritic.com" className="hover:text-cc-accent">support@cutcritic.com</a></li>
                 </ul>
               </div>
             </div>

@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import { api } from "@/lib/api";
-import { CheckCircle2, AlertTriangle, Copy, RefreshCw, ChevronDown, Sparkles } from "lucide-react";
+import { CheckCircle2, AlertTriangle, Copy, RefreshCw, ChevronDown, Sparkles, Download, Lock } from "lucide-react";
 import { toast } from "sonner";
+import { useAuth } from "@/context/AuthContext";
 
 function scoreColor(s) {
   if (s >= 8) return "text-cc-positive";
@@ -12,8 +13,10 @@ function scoreColor(s) {
 
 export default function Report() {
   const { id } = useParams();
+  const { user } = useAuth();
   const [a, setA] = useState(null);
   const [open, setOpen] = useState({});
+  const isPaid = user && (user.plan === "pro" || user.plan === "studio");
 
   useEffect(() => {
     api.get(`/analyses/${id}`).then(({data}) => setA(data)).catch(()=>{});
@@ -44,6 +47,15 @@ export default function Report() {
     ].join("\n");
     await navigator.clipboard.writeText(text);
     toast.success("Report copied to clipboard");
+  };
+
+  const downloadPdf = () => {
+    if (!isPaid) {
+      toast.error("PDF export is a Pro feature. Upgrade to unlock.");
+      return;
+    }
+    setOpen(Object.fromEntries((r.detailed_breakdown||[]).map((_,i)=>[i,true])));
+    setTimeout(() => window.print(), 250);
   };
 
   return (
@@ -128,8 +140,11 @@ export default function Report() {
         </ul>
       </div>
 
-      <div className="mt-10 flex flex-wrap gap-3">
+      <div className="mt-10 flex flex-wrap gap-3 print:hidden">
         <button onClick={copy} className="btn-ghost inline-flex items-center gap-2" data-testid="copy-btn"><Copy className="w-4 h-4" /> Copy report</button>
+        <button onClick={downloadPdf} className="btn-ghost inline-flex items-center gap-2" data-testid="pdf-btn">
+          {isPaid ? <Download className="w-4 h-4" /> : <Lock className="w-4 h-4" />} Download PDF {!isPaid && <span className="text-xs text-cc-muted">(Pro)</span>}
+        </button>
         <Link to="/upload" className="btn-amber inline-flex items-center gap-2" data-testid="new-analysis-btn"><RefreshCw className="w-4 h-4" /> Start new analysis</Link>
         <Link to="/dashboard" className="btn-ghost">Back to dashboard</Link>
       </div>

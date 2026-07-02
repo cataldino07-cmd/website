@@ -1,56 +1,58 @@
-import { useEffect } from "react";
-import "@/App.css";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import axios from "axios";
-import { HOME } from "@/constants/testIds";
+import { BrowserRouter, Routes, Route, useLocation, Navigate } from "react-router-dom";
+import { Toaster } from "sonner";
+import { AuthProvider, useAuth } from "@/context/AuthContext";
+import Layout from "@/components/app/Layout";
+import Home from "@/pages/Home";
+import Login from "@/pages/Login";
+import Signup from "@/pages/Signup";
+import Pricing from "@/pages/Pricing";
+import Dashboard from "@/pages/Dashboard";
+import Upload from "@/pages/Upload";
+import Analyzing from "@/pages/Analyzing";
+import Report from "@/pages/Report";
+import HowItWorks from "@/pages/HowItWorks";
+import AuthCallback from "@/pages/AuthCallback";
+import ChoosePlan from "@/pages/ChoosePlan";
 
-const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
-const API = `${BACKEND_URL}/api`;
+function Protected({ children, requirePlan }) {
+  const { user, loading } = useAuth();
+  if (loading) return <div className="min-h-screen flex items-center justify-center text-cc-muted">Loading…</div>;
+  if (!user) return <Navigate to="/login" replace />;
+  if (requirePlan && user.plan === "none") return <Navigate to="/choose-plan" replace />;
+  return children;
+}
 
-const Home = () => {
-  const helloWorldApi = async () => {
-    try {
-      const response = await axios.get(`${API}/`);
-      console.log(response.data.message);
-    } catch (e) {
-      console.error(e, `errored out requesting / api`);
-    }
-  };
-
-  useEffect(() => {
-    helloWorldApi();
-  }, []);
-
+function AppRouter() {
+  const location = useLocation();
+  if (location.hash?.includes("session_id=")) return <AuthCallback />;
   return (
-    <div>
-      <header className="App-header">
-        <a
-          data-testid={HOME.emergentLink}
-          className="App-link"
-          href="https://emergent.sh"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <img src="https://avatars.githubusercontent.com/in/1201222?s=120&u=2686cf91179bbafbc7a71bfbc43004cf9ae1acea&v=4" />
-        </a>
-        <p className="mt-5">Building something incredible ~!</p>
-      </header>
-    </div>
-  );
-};
-
-function App() {
-  return (
-    <div className="App">
-      <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<Home />}>
-            <Route index element={<Home />} />
-          </Route>
-        </Routes>
-      </BrowserRouter>
-    </div>
+    <Routes>
+      <Route element={<Layout />}>
+        <Route path="/" element={<Home />} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/signup" element={<Signup />} />
+        <Route path="/pricing" element={<Pricing />} />
+        <Route path="/how-it-works" element={<HowItWorks />} />
+        <Route path="/choose-plan" element={<Protected><ChoosePlan /></Protected>} />
+        <Route path="/dashboard" element={<Protected requirePlan><Dashboard /></Protected>} />
+        <Route path="/upload" element={<Protected requirePlan><Upload /></Protected>} />
+        <Route path="/analyzing" element={<Protected requirePlan><Analyzing /></Protected>} />
+        <Route path="/report/:id" element={<Protected requirePlan><Report /></Protected>} />
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Route>
+    </Routes>
   );
 }
 
-export default App;
+export default function App() {
+  return (
+    <AuthProvider>
+      <BrowserRouter>
+        <div className="grain">
+          <AppRouter />
+          <Toaster theme="dark" position="top-center" toastOptions={{ style: { background: "#1C1917", color: "#F2EEE8", border: "1px solid rgba(255,255,255,0.08)" } }} />
+        </div>
+      </BrowserRouter>
+    </AuthProvider>
+  );
+}

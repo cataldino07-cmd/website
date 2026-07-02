@@ -1,0 +1,43 @@
+{
+  "summary": "T1 first-pass testing for CutCritic. Verified backend auth (register/login/me/logout via httpOnly cookies), plan endpoints (start-trial, upgrade mock, status), and video upload endpoint. Verified frontend homepage, admin login → dashboard (plan=studio, unlimited), signup → choose-plan gate → free trial → dashboard → upload page rendering. Skipped full LLM analysis flow (up to 45s) to keep first-pass fast. All critical smoke paths pass.",
+  "tested_scope": ["frontend", "backend", "auth", "integration"],
+  "passed": [
+    "GET /api/ returns 200 (root health)",
+    "POST /api/auth/login with admin@cutcritic.com/admin123 returns user with plan=studio and sets httpOnly cookie",
+    "GET /api/auth/me returns user via cookie (persistence works)",
+    "GET /api/plan/status returns can_analyze=true (studio) and remaining=null",
+    "POST /api/auth/register creates user with plan=none, remaining=0, reason='Choose a plan to start analyzing.'",
+    "POST /api/plan/start-trial sets plan=free, trial_started_at populated, remaining=3",
+    "POST /api/plan/upgrade {plan:'pro'} correctly mocks and sets plan=pro immediately (Stripe mock)",
+    "POST /api/videos/upload accepts multipart file and returns {video_id, filename, size}",
+    "Frontend home loads with nav-logo, hero-cta-signup, nav-login, nav-signup",
+    "Admin login via UI lands on /dashboard, showing Studio plan, Unlimited, Total analyses 0",
+    "New signup UI → auto-redirects to /choose-plan (gate works)",
+    "Direct GET /dashboard with plan=none redirects back to /choose-plan (gate enforced client-side)",
+    "Clicking 'Start free trial' triggers /api/plan/start-trial, shows toast '14 days · 3 uploads', navigates to /dashboard",
+    "'New analysis' CTA navigates to /upload with drag-zone, EDIT STYLE chips, FOCUS AREAS chips, TONE chips, context textarea all rendered"
+  ],
+  "failed": [
+    {
+      "area": "frontend/ChoosePlan data-testid",
+      "issue": "data-testid='choose-free' and 'choose-pro' occasionally not present in DOM immediately after route load (race in evaluate() query). Buttons still work when addressed by role/text. Test-only friction, not a user-facing bug. Likely because testid is set on outer div and rendered slightly after auth check.",
+      "evidence": "document.querySelector('[data-testid=\"choose-free\"]') returned false right after wait_for_url on /choose-plan but 'Start free trial' role button was clickable and functional.",
+      "priority": "LOW"
+    }
+  ],
+  "action_items": [
+    "OPTIONAL: Move choose-free / choose-pro / choose-studio data-testid onto the actual <button> element (currently on wrapping PlanBox div) for more reliable automated testing.",
+    "Consider full LLM analysis end-to-end run in full testing pass (POST /api/analyses with Claude Sonnet 4.5) — deferred here due to latency."
+  ],
+  "success_rate": {"backend": "100% (8/8 endpoints tested)", "frontend": "100% (6/6 flows tested)"},
+  "retest_needed": false,
+  "full_testing_deferred": true,
+  "mocked_apis_verified": ["POST /api/plan/upgrade (Stripe mock — plan set directly to 'pro' without payment)"],
+  "not_tested_this_pass": [
+    "POST /api/analyses full Claude Sonnet 4.5 flow (LLM latency, up to 45s)",
+    "Report page rendering with real analysis id",
+    "3-upload free trial limit → 403 enforcement (requires 3 real analyses)",
+    "Emergent Google Auth /api/auth/google/session (no session_id from provider available in headless test)",
+    "GET /api/videos/{id}/stream"
+  ]
+}

@@ -1,5 +1,6 @@
 import { BrowserRouter, Routes, Route, useLocation, Navigate } from "react-router-dom";
 import { Toaster } from "sonner";
+import ErrorBoundary from "@/components/app/ErrorBoundary";
 import { AuthProvider, useAuth } from "@/context/AuthContext";
 import Layout from "@/components/app/Layout";
 import AppLayout from "@/components/app/AppLayout";
@@ -61,13 +62,15 @@ function AppRouter() {
 
 export default function App() {
   return (
-    <AuthProvider>
-      <BrowserRouter>
-        <div className="grain">
-          <AppRouter />
-          <Toaster theme="dark" position="top-center" toastOptions={{ style: { background: "#1C1917", color: "#F2EEE8", border: "1px solid rgba(255,255,255,0.08)" } }} />
-        </div>
-      </BrowserRouter>
-    </AuthProvider>
+    <ErrorBoundary>
+      <AuthProvider>
+        <BrowserRouter>
+          <div className="grain">
+            <AppRouter />
+            <Toaster theme="dark" position="top-center" toastOptions={{ style: { background: "#1C1917", color: "#F2EEE8", border: "1px solid rgba(255,255,255,0.08)" } }} />
+          </div>
+        </BrowserRouter>
+      </AuthProvider>
+    </ErrorBoundary>
   );
 }

@@ -49,11 +49,43 @@ export default function Layout() {
         <Outlet />
       </main>
       {!onDark && (
-        <footer className="border-t border-white/[0.06] py-8 mt-16">
-          <div className="max-w-7xl mx-auto px-6 md:px-10 flex flex-col md:flex-row items-center justify-between gap-3 text-sm text-cc-muted">
-            <div className="font-serif text-lg text-cc-text">CutCritic</div>
-            <div>A second pair of expert eyes for editors.</div>
-            <div>© {new Date().getFullYear()} CutCritic</div>
+        <footer className="border-t border-white/[0.06] py-10 mt-16">
+          <div className="max-w-7xl mx-auto px-6 md:px-10">
+            <div className="grid md:grid-cols-4 gap-8 text-sm">
+              <div>
+                <div className="font-serif text-2xl text-cc-text mb-3">CutCritic</div>
+                <p className="text-cc-muted leading-relaxed">A second pair of expert eyes for editors.</p>
+              </div>
+              <div>
+                <div className="text-xs uppercase tracking-widest text-cc-muted mb-3">Product</div>
+                <ul className="space-y-2 text-cc-muted">
+                  <li><Link to="/how-it-works" className="hover:text-cc-accent">How it works</Link></li>
+                  <li><Link to="/pricing" className="hover:text-cc-accent">Pricing</Link></li>
+                  <li><Link to="/signup" className="hover:text-cc-accent">Free trial</Link></li>
+                </ul>
+              </div>
+              <div>
+                <div className="text-xs uppercase tracking-widest text-cc-muted mb-3">Legal</div>
+                <ul className="space-y-2 text-cc-muted">
+                  <li><Link to="/legal/privacy" className="hover:text-cc-accent" data-testid="footer-privacy">Privacy Policy</Link></li>
+                  <li><Link to="/legal/terms" className="hover:text-cc-accent" data-testid="footer-terms">Terms of Service</Link></li>
+                  <li><Link to="/legal/cookies" className="hover:text-cc-accent" data-testid="footer-cookies">Cookie Policy</Link></li>
+                </ul>
+              </div>
+              <div>
+                <div className="text-xs uppercase tracking-widest text-cc-muted mb-3">Company</div>
+                <ul className="space-y-2 text-cc-muted text-xs leading-relaxed">
+                  <li>[TUA RAGIONE SOCIALE]</li>
+                  <li>[TUA SEDE LEGALE, ITALIA]</li>
+                  <li>P.IVA [TUA P.IVA]</li>
+                  <li><a href="mailto:support@cutcritic.com" className="hover:text-cc-accent">support@cutcritic.com</a></li>
+                </ul>
+              </div>
+            </div>
+            <div className="mt-10 pt-6 border-t border-white/[0.06] flex flex-col md:flex-row items-center justify-between gap-3 text-xs text-cc-muted">
+              <div>© {new Date().getFullYear()} CutCritic. All rights reserved.</div>
+              <div>Made in Italy · Payments secured by Stripe</div>
+            </div>
           </div>
         </footer>
       )}

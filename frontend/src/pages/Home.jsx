@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { ArrowRight, Play, Check, Scissors, Sparkles, Timer, Waves, Zap } from "lucide-react";
+import FAQ from "./FAQ";
 
 const analyzes = [
   { icon: Timer, label: "Pacing & rhythm" },
@@ -94,6 +95,9 @@ export default function Home() {
           <Link to="/pricing" className="btn-ghost" data-testid="see-full-pricing">See full pricing</Link>
         </div>
       </section>
+
+      {/* FAQ */}
+      <FAQ />
 
       {/* FINAL CTA */}
       <section className="max-w-4xl mx-auto px-6 md:px-10 py-24 text-center">

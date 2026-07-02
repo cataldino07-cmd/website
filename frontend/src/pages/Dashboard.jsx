@@ -31,10 +31,10 @@ export default function Dashboard() {
   }, []);
 
   return (
-    <div className="max-w-6xl mx-auto px-6 md:px-10 py-14">
+    <div className="max-w-5xl mx-auto px-8 md:px-12 py-12">
       <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
         <div>
-          <div className="text-xs uppercase tracking-[0.28em] text-cc-accent mb-2">Dashboard</div>
+          <div className="text-xs uppercase tracking-[0.28em] text-cc-accent mb-2">Workspace</div>
           <h1 className="font-serif text-4xl md:text-5xl">Welcome back, <span className="italic">{user.name}</span></h1>
         </div>
         <Link to="/upload" className="btn-amber inline-flex items-center gap-2" data-testid="dash-new-analysis">
@@ -42,29 +42,28 @@ export default function Dashboard() {
         </Link>
       </div>
 
-      {/* Stats */}
+      {/* Stats — plan is in sidebar now, keep only workspace stats */}
       <div className="mt-10 grid md:grid-cols-3 gap-4">
-        <div className="cc-card p-6" data-testid="stat-plan">
-          <div className="text-xs uppercase tracking-widest text-cc-muted mb-2">Current plan</div>
-          <div className="flex items-baseline justify-between">
-            <div className="font-serif text-3xl">{planLabel(user)}</div>
-            {user.plan !== "studio" && <Link to="/pricing" className="text-cc-accent text-sm hover:underline flex items-center gap-1">Upgrade <ArrowUpRight className="w-3 h-3" /></Link>}
-          </div>
-        </div>
-        <div className="cc-card p-6" data-testid="stat-trial">
-          <div className="text-xs uppercase tracking-widest text-cc-muted mb-2">Trial status</div>
-          {info ? (
-            <div>
-              <div className="font-serif text-3xl">{info.uploadsLeft}/3 uploads left</div>
-              <div className="text-sm text-cc-muted mt-1">{info.daysLeft} days remaining</div>
-            </div>
-          ) : (
-            <div className="font-serif text-3xl">{user.plan === "none" ? "—" : "Unlimited"}</div>
-          )}
-        </div>
         <div className="cc-card p-6" data-testid="stat-analyses">
           <div className="text-xs uppercase tracking-widest text-cc-muted mb-2">Total analyses</div>
           <div className="font-serif text-3xl">{analyses.length}</div>
+        </div>
+        <div className="cc-card p-6" data-testid="stat-avg">
+          <div className="text-xs uppercase tracking-widest text-cc-muted mb-2">Average score</div>
+          <div className="font-serif text-3xl text-cc-accent">
+            {analyses.length ? (analyses.reduce((a,x)=>a+Number(x.score||0),0)/analyses.length).toFixed(1) : "—"}
+            {analyses.length ? <span className="text-cc-muted text-lg">/10</span> : null}
+          </div>
+        </div>
+        <div className="cc-card p-6" data-testid="stat-trial">
+          <div className="text-xs uppercase tracking-widest text-cc-muted mb-2">{info ? "Trial status" : "Plan"}</div>
+          {info ? (
+            <div>
+              <div className="font-serif text-2xl">{info.uploadsLeft}/3 · {info.daysLeft}d left</div>
+            </div>
+          ) : (
+            <div className="font-serif text-2xl">{user.plan === "none" ? "—" : "Unlimited"}</div>
+          )}
         </div>
       </div>
 

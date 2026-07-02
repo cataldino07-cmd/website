@@ -47,7 +47,7 @@ export default function Report() {
   };
 
   return (
-    <div className="max-w-4xl mx-auto px-6 md:px-10 py-14">
+    <div className="max-w-4xl mx-auto px-8 md:px-12 py-12">
       <div className="flex items-center justify-between mb-4">
         <div className="text-xs uppercase tracking-[0.28em] text-cc-accent">Feedback report</div>
         <div className="text-xs text-cc-muted">{new Date(a.created_at).toLocaleString()}</div>

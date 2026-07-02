@@ -65,7 +65,7 @@ export default function Upload() {
   };
 
   return (
-    <div className="max-w-5xl mx-auto px-6 md:px-10 py-14">
+    <div className="max-w-5xl mx-auto px-8 md:px-12 py-12">
       <div className="text-xs uppercase tracking-[0.28em] text-cc-accent mb-3">New analysis</div>
       <h1 className="font-serif text-4xl md:text-5xl">Upload your cut</h1>
       <p className="mt-3 text-cc-muted">The AI will review it like a senior editor. Give it as much context as you can.</p>

@@ -2,6 +2,7 @@ import { BrowserRouter, Routes, Route, useLocation, Navigate } from "react-route
 import { Toaster } from "sonner";
 import { AuthProvider, useAuth } from "@/context/AuthContext";
 import Layout from "@/components/app/Layout";
+import AppLayout from "@/components/app/AppLayout";
 import Home from "@/pages/Home";
 import Login from "@/pages/Login";
 import Signup from "@/pages/Signup";
@@ -28,6 +29,7 @@ function AppRouter() {
   if (location.hash?.includes("session_id=")) return <AuthCallback />;
   return (
     <Routes>
+      {/* Marketing site */}
       <Route element={<Layout />}>
         <Route path="/" element={<Home />} />
         <Route path="/login" element={<Login />} />
@@ -36,12 +38,19 @@ function AppRouter() {
         <Route path="/how-it-works" element={<HowItWorks />} />
         <Route path="/choose-plan" element={<Protected><ChoosePlan /></Protected>} />
         <Route path="/payment/success" element={<Protected><PaymentSuccess /></Protected>} />
-        <Route path="/dashboard" element={<Protected requirePlan><Dashboard /></Protected>} />
-        <Route path="/upload" element={<Protected requirePlan><Upload /></Protected>} />
-        <Route path="/analyzing" element={<Protected requirePlan><Analyzing /></Protected>} />
-        <Route path="/report/:id" element={<Protected requirePlan><Report /></Protected>} />
-        <Route path="*" element={<Navigate to="/" replace />} />
       </Route>
+
+      {/* Authenticated app (Frame.io-style sidebar) */}
+      <Route element={<Protected requirePlan><AppLayout /></Protected>}>
+        <Route path="/dashboard" element={<Dashboard />} />
+        <Route path="/upload" element={<Upload />} />
+        <Route path="/report/:id" element={<Report />} />
+      </Route>
+
+      {/* Full-screen (no shell) */}
+      <Route path="/analyzing" element={<Protected requirePlan><Analyzing /></Protected>} />
+
+      <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );
 }
